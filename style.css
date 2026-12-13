@@ -43,11 +43,11 @@ button {
     margin-top: 20px;
     border: none;
     border-radius: 8px;
-    background: #a52a2a;
+    background: #ab3838;
     color: white;
     font-size: 16px;
     cursor: pointer;
-    box-shadow: 0 8px 0 darkred;
+    box-shadow: 0 8px 0 #3c0f0f;
     
 }
 
