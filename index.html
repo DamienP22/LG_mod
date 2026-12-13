@@ -21,9 +21,53 @@
 
         <section id="game" hidden>
             <h2>Préparation de la partie</h2>
-            <p>Cette section accueillera la préparation des rôles.</p>
+
+            <div class="field">
+                <label for="playerCount">Nombre de joueurs</label>
+                <input type="number" id="playerCount" min="1" max="30" value="8">
+            </div>
+
+            <h3>Composition des rôles</h3>
+
+            <div id="rolesList"></div>
+
+            <button id="addRole" class="secondary">
+                + Ajouter un rôle
+            </button>
+
+            <div class="total">
+                <span>Nombre de rôles :</span>
+                <strong id="roleTotal">0 / 8</strong>
+            </div>
+
+            <p id="errorMessage" class="error" hidden></p>
+
+            <button id="distributeRoles">
+                Distribuer les rôles
+            </button>
+
+            <button id="backHome" class="secondary">
+                Retour
+            </button>
+
         </section>
+
+        <section id="distribution" hidden>
+            <h2>Prêt!</h2>
+            <p>Voici les rôles mélangés pour cette partie.</p>
+
+            <div id="distributionList"></div>
+
+            <button id="backToGame" class="secondary">
+                Modifier la composition
+            </button>
+        </section>
+
     </main>
+
+    <footer>
+        <p>Loup-Garou QR - Version 1.0</p>
+    </footer>
 
     <script src="script.js"></script>
 </body>
