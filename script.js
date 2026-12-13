@@ -19,6 +19,9 @@ const availableRoles = [
 ];
 
 let distributedRoles = [];
+// Adresse de la page qui affichera les rôles
+const ROLE_PAGE_URL =
+    "https://damienp22.github.io/LG_mod/role.html";
 
 function showSection(section) {
     home.hidden = true;
@@ -171,12 +174,39 @@ document.getElementById("distributeRoles").addEventListener("click", () => {
     const list = document.getElementById("distributionList");
     list.replaceChildren();
 
-    distributedRoles.forEach((role, index) => {
-        const item = document.createElement("div");
-        item.className = "distribution-item";
-        item.textContent = `Joueur ${index + 1} : ${role}`;
-        list.appendChild(item);
+    
+distributedRoles.forEach((role, index) => {
+    const item = document.createElement("div");
+    item.className = "distribution-item";
+
+    const title = document.createElement("h3");
+    title.textContent = `Joueur ${index + 1}`;
+
+    const qrContainer = document.createElement("div");
+    qrContainer.className = "qr-code";
+
+    // Chaque joueur reçoit une adresse différente
+    const params = new URLSearchParams({
+        player: String(index + 1),
+        role: role,
+        id: crypto.randomUUID()
     });
+
+    const roleUrl = `${ROLE_PAGE_URL}#${params.toString()}`;
+
+    // Création du QR code
+    new QRCode(qrContainer, {
+        text: roleUrl,
+        width: 180,
+        height: 180,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+    });
+
+    item.append(title, qrContainer);
+    list.appendChild(item);
+});
 
     showSection(distribution);
 });
