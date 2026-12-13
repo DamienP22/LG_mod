@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ton rôle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <p>Découvre ton rôle</p>
+    </header>
+
+    <main>
+        <section class="role-reveal">
+            <h2 id="roleTitle">Chargement...</h2>
+            <div id="roleImage" class="role-image"></div>
+            <p id="roleDescription"></p>
+        </section>
+    </main>
+
+    <script>
+        const params = new URLSearchParams(
+            window.location.hash.substring(1)
+        );
+
+        const role = params.get("role");
+
+        const roles = {
+            "Loup-Garou": {
+                icon: "🐺",
+                description: "Tu fais partie du camp des Loups-Garous."
+            },
+            "Villageois": {
+                icon: "👨‍🌾",
+                description: "Tu fais partie du village. Découvre les Loups-Garous."
+            },
+            "Voyante": {
+                icon: "🔮",
+                description: "Chaque nuit, tu peux découvrir l'identité d'un joueur."
+            },
+            "Sorcière": {
+                icon: "🧙‍♀️",
+                description: "Tu disposes de deux potions : une de vie et une de mort."
+            },
+            "Chasseur": {
+                icon: "🏹",
+                description: "Si tu meurs, tu peux éliminer un autre joueur."
+            },
+            "Cupidon": {
+                icon: "💘",
+                description: "Tu désignes deux amoureux au début de la partie."
+            },
+            "Petite Fille": {
+                icon: "👧",
+                description: "Tu peux essayer d'espionner les Loups-Garous."
+            },
+            "Voleur": {
+                icon: "🃏",
+                description: "Tu peux choisir entre deux rôles supplémentaires."
+            }
+        };
+
+        const title = document.getElementById("roleTitle");
+        const image = document.getElementById("roleImage");
+        const description = document.getElementById("roleDescription");
+
+        if (role && roles[role]) {
+            title.textContent = role;
+            image.textContent = roles[role].icon;
+            description.textContent = roles[role].description;
+        } else {
+            title.textContent = "Rôle introuvable";
+            image.textContent = "❓";
+            description.textContent = "Ce QR code ne correspond à aucun rôle.";
+        }
+    </script>
+
+</body>
+</html>
